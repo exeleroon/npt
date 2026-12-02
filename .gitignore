@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+
+# Environment — real credentials never go to the repo, only the *-example files
+.env
+.env.*
+!.env-example
+*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Editor directories and files
+.idea
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# Local agent settings
+.claude/settings.local.json
+
+# The original brief is kept locally, not published
+spec.txt
