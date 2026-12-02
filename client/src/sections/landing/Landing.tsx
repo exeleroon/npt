@@ -1,13 +1,17 @@
-import {Link} from "react-router-dom";
+import Button from "../../components/Button.tsx";
+import {ROUTES} from "../../components/Global_var.ts";
 
 // Placeholder — replaced section by section in the landing steps.
 export default function Landing() {
     return (
-        <main className="grid min-h-dvh place-items-center bg-neutral-950 text-neutral-100">
+        <main className="container-page grid min-h-dvh place-items-center">
             <div className="text-center">
-                <p className="text-sm uppercase tracking-[0.3em] text-neutral-400">Veyra Orbital</p>
-                <h1 className="mt-4 text-4xl font-light">A week above the world</h1>
-                <Link to="/reserve" className="mt-8 inline-block underline underline-offset-4">Reserve a seat</Link>
+                <p className="eyebrow text-dawn">Veyra Orbital · First flights 2031</p>
+                <h1 className="mt-6 text-5xl md:text-7xl">A week above the world</h1>
+                <p className="mx-auto mt-6 max-w-md text-mist">
+                    Seven nights on a private station in low Earth orbit.
+                </p>
+                <Button to={ROUTES.reserve} size="lg" className="mt-10">Reserve a seat</Button>
             </div>
         </main>
     );

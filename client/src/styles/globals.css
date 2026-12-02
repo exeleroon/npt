@@ -1,3 +1,110 @@
 @import "tailwindcss";
 
-/* Design tokens, fonts and base layer are added in the frontend foundation step. */
+/* ─────────────────────────────────────────────────────────────────────────────
+   Design tokens. Every colour, font and easing used by a component comes from
+   here — Tailwind turns each variable into utilities (bg-void, text-mist,
+   font-display, ease-out-expo…), so nothing is hardcoded in JSX.
+   ───────────────────────────────────────────────────────────────────────────── */
+@theme {
+    /* Surfaces: space is never pure black — a blue-tinted near-black reads deeper on OLED. */
+    --color-void: #04060b;
+    --color-deep: #090d16;
+    --color-panel: #0f1522;
+    --color-line: #ffffff14;
+    --color-line-strong: #ffffff29;
+
+    /* Text: a warm white against the cold background, two quieter steps below it. */
+    --color-starlight: #f4f0e8;
+    --color-mist: #a9b0bf;
+    --color-dim: #808899;
+
+    /* Accents: sunrise on the limb of the Earth, and the atmosphere's blue. */
+    --color-dawn: #e9c08a;
+    --color-atmos: #74a9ff;
+    --color-alert: #ff9580;
+
+    --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+    --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+    --breakpoint-3xl: 1920px;
+}
+
+@layer base {
+    html {
+        background-color: var(--color-void);
+        color-scheme: dark;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        min-height: 100dvh;
+        background-color: var(--color-void);
+        color: var(--color-starlight);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3 {
+        font-family: var(--font-display);
+        font-weight: 300;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    ::selection {
+        background-color: var(--color-dawn);
+        color: var(--color-void);
+    }
+
+    /* One focus style for every interactive element; only shown for keyboard navigation. */
+    :focus-visible {
+        outline: 2px solid var(--color-dawn);
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+
+    /* "Reduce motion": JS-driven motion is handled by <MotionConfig reducedMotion="user">,
+       this covers everything CSS does on its own. */
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* Page gutter + max width in one place, so every section lines up on the same grid. */
+@utility container-page {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* Small uppercase label above headings and form fields. */
+@utility eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}

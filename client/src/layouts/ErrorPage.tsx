@@ -1,12 +1,13 @@
-import {Link} from "react-router-dom";
+import Button from "../components/Button.tsx";
+import {ROUTES} from "../components/Global_var.ts";
 
 export default function ErrorPage() {
     return (
-        <main className="grid min-h-dvh place-items-center bg-neutral-950 text-neutral-100">
+        <main className="container-page grid min-h-dvh place-items-center">
             <div className="text-center">
-                <p className="text-sm uppercase tracking-[0.3em] text-neutral-400">404</p>
-                <h1 className="mt-4 text-3xl font-light">This page drifted out of orbit</h1>
-                <Link to="/" className="mt-8 inline-block underline underline-offset-4">Return to the station</Link>
+                <p className="eyebrow text-dawn">404</p>
+                <h1 className="mt-6 text-4xl md:text-6xl">This page drifted out of orbit</h1>
+                <Button to={ROUTES.home} variant="secondary" className="mt-10">Return to the station</Button>
             </div>
         </main>
     );
