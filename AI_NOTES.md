@@ -86,8 +86,16 @@ Translated from the original conversation.
    `document.activeElement` in the browser test, not by reading the code. Fixed by moving the
    focus into a per-step component that mounts after the exit animation (`ReserveFlow.tsx`),
    plus focusing the first invalid field when validation rejects an attempt.
+7. **The mobile menu was clipped to 80 px once the page was scrolled.** The menu
+   (`position: fixed`) was rendered inside the header, and the scrolled header has
+   `backdrop-filter` — which makes it the containing block for fixed descendants. Claude's
+   own check opened the menu only at the top of the page, where the header is transparent,
+   so it passed. A second pass with Claude in the browser, working from a written test plan,
+   caught it. Fixed by rendering the menu as a sibling of the header (`Header.tsx`). The same
+   pass found that the guests counter dropped keyboard focus when a button hit its limit
+   (native `disabled`); it now uses `aria-disabled` (`QuantityStepper.tsx`).
 
-A pattern worth noting: items 2–6 all passed the type checker and the build. They were found
+A pattern worth noting: items 2–7 all passed the type checker and the build. They were found
 only because the result was looked at (screenshots, focus logging), which is why visual
 verification was part of every block rather than a final step.
 

@@ -12,12 +12,26 @@ interface QuantityStepperProps {
 }
 
 const STEP_BUTTON_CLASS = 'grid size-11 place-items-center rounded-full border border-line-strong text-starlight '
-    + 'transition-colors duration-300 hover:border-starlight/60 disabled:pointer-events-none disabled:opacity-35';
+    + 'transition-colors duration-300 hover:border-starlight/60 '
+    + 'aria-disabled:cursor-not-allowed aria-disabled:opacity-35 aria-disabled:hover:border-line-strong';
 
 /** "− 2 +" counter for small whole numbers, bounded by min and max. */
 export default function QuantityStepper({label, value, min, max, onChange, helperText, className = ''}: QuantityStepperProps) {
     const id = useId();
     const labelId = `${id}-label`;
+
+    const atMin = value <= min;
+    const atMax = value >= max;
+
+    // The buttons at a limit are aria-disabled, not disabled: a natively disabled button drops
+    // keyboard focus to <body> the moment the limit is reached, mid-interaction.
+    const decrease = () => {
+        if (!atMin) onChange(value - 1);
+    };
+
+    const increase = () => {
+        if (!atMax) onChange(value + 1);
+    };
 
     return (
         <div role="group" aria-labelledby={labelId} className={className}>
@@ -26,8 +40,8 @@ export default function QuantityStepper({label, value, min, max, onChange, helpe
             <div className="flex items-center gap-4">
                 <button
                     type="button"
-                    onClick={() => onChange(value - 1)}
-                    disabled={value <= min}
+                    onClick={decrease}
+                    aria-disabled={atMin}
                     aria-label={`Fewer ${label.toLowerCase()}`}
                     className={STEP_BUTTON_CLASS}
                 >
@@ -41,8 +55,8 @@ export default function QuantityStepper({label, value, min, max, onChange, helpe
 
                 <button
                     type="button"
-                    onClick={() => onChange(value + 1)}
-                    disabled={value >= max}
+                    onClick={increase}
+                    aria-disabled={atMax}
                     aria-label={`More ${label.toLowerCase()}`}
                     className={STEP_BUTTON_CLASS}
                 >
