@@ -9,10 +9,10 @@ services:
     region: frankfurt
     rootDir: backend
     # --include=dev: TypeScript is a devDependency and is needed to build.
-    # Migrations run here because preDeployCommand is not available on the free plan;
-    # they are idempotent, so repeating them on every deploy is a no-op.
-    buildCommand: npm install --include=dev && npm run build && npm run migrate:prod
-    startCommand: npm start
+    buildCommand: npm install --include=dev && npm run build
+    # Migrations run before the server starts: preDeployCommand is not available on the free
+    # plan. They are idempotent, so repeating them on every start is a no-op.
+    startCommand: npm run migrate:prod && npm start
     healthCheckPath: /api/health
     autoDeployTrigger: commit
     envVars:
