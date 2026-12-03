@@ -30,7 +30,7 @@ Request path: **route + validation chain → controller → service → model**.
 cd backend
 npm install
 cp .env-example .env      # then fill in DB_* and CLIENT_URL
-# run the SQL files from _system/db/migrations/ against the database, in order
+npm run migrate           # runs _system/db/migrations/*.sql in order (idempotent)
 npm run dev               # http://localhost:5000
 ```
 
@@ -48,3 +48,39 @@ npm install
 cp .env-example .env      # VITE_API_URL
 npm run dev               # http://localhost:3000
 ```
+
+| Folder | What lives there |
+| --- | --- |
+| `src/sections/` | Pages and their sections: `landing/` (hero, journey, orbit, station, tiers, faq) and `reserve/` |
+| `src/components/` | Reusable UI primitives; `Global_var.ts` holds routes, limits and shared constants |
+| `src/content/` | All copy and static data — no strings are hard-coded in components |
+| `src/services/` | The only place HTTP requests are made (`MissionService`, `ReservationService`) |
+| `src/hooks/` | State and logic (`useReservationForm`, `useMissions`); components only render |
+| `src/api/` | The axios instance and the error type every failed request is normalised to |
+
+Motion respects `prefers-reduced-motion`: the scroll-driven journey is replaced by a static
+layout. The 3D globe (three.js) is a separate chunk that is downloaded only when its section
+approaches the viewport, pauses rendering when off screen, and falls back to a CSS poster
+when WebGL is unavailable.
+
+## Deployment
+
+Three independent pieces:
+
+1. **Database** — any hosted PostgreSQL (e.g. Neon). Copy host, database, user and password.
+2. **API** — `render.yaml` is a Render Blueprint for `backend/`: it builds, runs the
+   migrations and starts the server. Set `DB_*` and `CLIENT_URL` when prompted;
+   `DB_SSL=true` and `TRUST_PROXY=1` are preset.
+3. **Client** — a static build of `client/` (e.g. Vercel with Root Directory `client`;
+   `client/vercel.json` holds the SPA rewrite). Set `VITE_API_URL` to
+   `https://<api-host>/api` — it is inlined at build time, so redeploy after changing it.
+
+A free API instance sleeps when idle, so the landing page pings `/api/health` on load to
+wake it before the visitor reaches the form.
+
+## Credits
+
+Earth textures: NASA Blue Marble (public domain), downscaled to 2048 px WebP.
+Fonts: Fraunces and Geist, self-hosted via Fontsource (SIL Open Font License).
+
+See [AI_NOTES.md](AI_NOTES.md) for how the project was built with Claude.

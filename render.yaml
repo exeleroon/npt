@@ -1,0 +1,37 @@
+# Render Blueprint for the API (backend/). The client is deployed separately as a static site.
+# Dashboard → New → Blueprint → pick this repo; Render asks for every `sync: false` value once.
+
+services:
+  - type: web
+    name: veyra-orbital-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    # --include=dev: TypeScript is a devDependency and is needed to build.
+    # Migrations run here because preDeployCommand is not available on the free plan;
+    # they are idempotent, so repeating them on every deploy is a no-op.
+    buildCommand: npm install --include=dev && npm run build && npm run migrate:prod
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_SSL
+        value: "true"
+      # Origin of the deployed client, no trailing path: https://your-site.vercel.app
+      - key: CLIENT_URL
+        sync: false
+      # One reverse proxy in front of the app — without it the rate limiter sees one IP for everyone.
+      - key: TRUST_PROXY
+        value: "1"
+      # PORT is injected by Render; do not set it.

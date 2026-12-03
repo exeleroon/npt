@@ -12,6 +12,8 @@
     "dev": "tsx watch index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
+    "migrate": "tsx _system/db/migrate.ts",
+    "migrate:prod": "node dist/_system/db/migrate.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
