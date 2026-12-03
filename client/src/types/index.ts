@@ -65,3 +65,34 @@ export interface IReservationConfirmation {
     cabin: Pick<ICabinAvailability, 'code' | 'name'>;
     created_at: string;
 }
+
+// ── Reservation form ─────────────────────────────────────────────────────────
+
+/**
+ * What the form holds while the guest fills it in. The keys are the API's field names on
+ * purpose: a validation error from the server (`errors[].path`) lands on the right input
+ * without any mapping table.
+ */
+export interface IReservationFormValues {
+    mission_id: number | null;
+    cabin_id: number | null;
+    guests: number;
+    first_name: string;
+    last_name: string;
+    email: string;
+    phone: string;
+    notes: string;
+    consent: boolean;
+}
+
+export type ReservationField = keyof IReservationFormValues;
+
+export type ReservationFormErrors = Partial<Record<ReservationField, string>>;
+
+export type ReservationStepId = 'mission' | 'cabin' | 'guest' | 'confirm';
+
+/** Loading state of a request, as a discriminated union — no impossible combinations of flags. */
+export type RequestState<T> =
+    | { status: 'loading' }
+    | { status: 'error'; message: string }
+    | { status: 'success'; data: T };
