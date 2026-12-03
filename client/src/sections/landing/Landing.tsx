@@ -1,18 +1,35 @@
-import Button from "../../components/Button.tsx";
-import {ROUTES} from "../../components/Global_var.ts";
+import {useEffect} from "react";
+import Header from "../../components/Header.tsx";
+import Footer from "../../components/Footer.tsx";
+import Hero from "./hero/Hero.tsx";
+import Journey from "./journey/Journey.tsx";
+import OrbitSection from "./orbit/OrbitSection.tsx";
+import HealthService from "../../services/HealthService.ts";
 
-// Placeholder — replaced section by section in the landing steps.
 export default function Landing() {
+    // A sleeping backend takes a while to wake up; start that now, not when the guest submits the form.
+    useEffect(() => {
+        HealthService.warmUp();
+    }, []);
+
     return (
-        <main className="container-page grid min-h-dvh place-items-center">
-            <div className="text-center">
-                <p className="eyebrow text-dawn">Veyra Orbital · First flights 2031</p>
-                <h1 className="mt-6 text-5xl md:text-7xl">A week above the world</h1>
-                <p className="mx-auto mt-6 max-w-md text-mist">
-                    Seven nights on a private station in low Earth orbit.
-                </p>
-                <Button to={ROUTES.reserve} size="lg" className="mt-10">Reserve a seat</Button>
-            </div>
-        </main>
+        <>
+            <a
+                href="#main"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-starlight focus:px-5 focus:py-3 focus:text-sm focus:text-void"
+            >
+                Skip to content
+            </a>
+
+            <Header/>
+
+            <main id="main">
+                <Hero/>
+                <Journey/>
+                <OrbitSection/>
+            </main>
+
+            <Footer/>
+        </>
     );
 }

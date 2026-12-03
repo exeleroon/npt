@@ -28,3 +28,7 @@ export const RESERVATION_CONFLICT = {
     cabinSoldOut: 'cabin_sold_out',
     duplicateReservation: 'duplicate_reservation',
 } as const;
+
+// ── Motion ───────────────────────────────────────────────────────────────────
+// The same curve as --ease-out-expo in globals.css, for animations driven from JS.
+export const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
