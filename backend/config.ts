@@ -7,7 +7,12 @@ import {env} from './env.js';
 pg.types.setTypeParser(pg.types.builtins.DATE, (value: string) => value);
 
 export const db = new pg.Pool({
-    connectionString: env.databaseUrl,
+    host: env.db.host,
+    port: env.db.port,
+    database: env.db.name,
+    user: env.db.user,
+    password: env.db.password,
+    ssl: env.db.ssl,
     max: 10,
     idleTimeoutMillis: 30_000,
     // Serverless Postgres may need a few seconds to wake up — fail the request, don't hang it.

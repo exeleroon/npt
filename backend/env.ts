@@ -76,11 +76,34 @@ function envList(name: string): string[] {
         .filter(Boolean);
 }
 
+// Accepts only the literal words, so DB_SSL=1 or DB_SSL=yes is reported instead of being read as "off".
+function envBoolean(name: string, fallback: boolean): boolean {
+    const raw = process.env[name];
+    if (raw === undefined || isBlank(raw)) return fallback;
+
+    const normalized = raw.trim().toLowerCase();
+    if (normalized !== 'true' && normalized !== 'false') {
+        throw new InvalidEnvError(name, raw, '"true" or "false"');
+    }
+
+    return normalized === 'true';
+}
+
 // This list mirrors the [required] entries in .env-example — keep the two in sync.
-requireEnvs(['DATABASE_URL', 'CLIENT_URL']);
+requireEnvs(['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'CLIENT_URL']);
 
 export const env = {
-    databaseUrl: process.env.DATABASE_URL as string,
+    // Connection settings are separate variables, not one URL: a password with "@", "+" or "/"
+    // can be written as is, and nothing has to be percent-encoded by hand.
+    db: {
+        host: process.env.DB_HOST as string,
+        port: envInteger('DB_PORT', {fallback: 5432, min: 1, max: 65535}),
+        name: process.env.DB_NAME as string,
+        user: process.env.DB_USER as string,
+        password: process.env.DB_PASSWORD as string,
+        // Hosted PostgreSQL only accepts TLS connections; a local server usually has none.
+        ssl: envBoolean('DB_SSL', false),
+    },
 
     // Hosting platforms inject PORT themselves; the fallback is for local development only.
     port: envInteger('PORT', {fallback: 5000, min: 1, max: 65535}),

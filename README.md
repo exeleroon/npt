@@ -29,7 +29,7 @@ Request path: **route + validation chain → controller → service → model**.
 ```bash
 cd backend
 npm install
-cp .env-example .env      # then fill in DATABASE_URL and CLIENT_URL
+cp .env-example .env      # then fill in DB_* and CLIENT_URL
 # run the SQL files from _system/db/migrations/ against the database, in order
 npm run dev               # http://localhost:5000
 ```
