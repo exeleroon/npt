@@ -4,6 +4,10 @@ import Footer from "../../components/Footer.tsx";
 import Hero from "./hero/Hero.tsx";
 import Journey from "./journey/Journey.tsx";
 import OrbitSection from "./orbit/OrbitSection.tsx";
+import Station from "./station/Station.tsx";
+import Tiers from "./tiers/Tiers.tsx";
+import Faq from "./faq/Faq.tsx";
+import ClosingCta from "./ClosingCta.tsx";
 import HealthService from "../../services/HealthService.ts";
 
 export default function Landing() {
@@ -27,6 +31,10 @@ export default function Landing() {
                 <Hero/>
                 <Journey/>
                 <OrbitSection/>
+                <Station/>
+                <Tiers/>
+                <Faq/>
+                <ClosingCta/>
             </main>
 
             <Footer/>

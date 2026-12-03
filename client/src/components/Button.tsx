@@ -44,7 +44,7 @@ export default function Button({
     const classes = `${BASE_CLASS} ${VARIANT_CLASS[variant]} ${SIZE_CLASS[size]} ${className}`;
 
     if (to) {
-        return <Link to={to} className={classes}>{children}</Link>;
+        return <Link to={to} className={classes} aria-label={props['aria-label']}>{children}</Link>;
     }
 
     return (

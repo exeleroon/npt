@@ -158,7 +158,9 @@ export const TIERS = {
     eyebrow: 'Missions',
     title: 'Three ways to spend the week',
     lead: 'Every mission is seven nights and includes training, launch and return. Choose the cabin; the planet comes standard.',
+    pricePrefix: 'from',
     priceNote: 'per guest',
+    featuredLabel: 'Most reserved',
     cta: 'Reserve',
     footnote: 'A reservation holds your cabin without payment. Our concierge confirms every detail in person.',
 };
