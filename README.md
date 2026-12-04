@@ -4,6 +4,17 @@ Launch website for **Veyra Orbital** — a fictional company selling week-long s
 private station in low Earth orbit. A cinematic landing page plus a "Reserve a seat" flow
 backed by its own API.
 
+**Live:** https://npt-ebon.vercel.app
+
+| | Hosted on |
+| --- | --- |
+| Client | Vercel — https://npt-ebon.vercel.app |
+| API | Render — https://veyra-orbital-api.onrender.com/api/health |
+| Database | Neon (PostgreSQL) |
+
+The API runs on a free instance that sleeps when idle: the first request after a pause can
+take up to a minute. The landing page wakes it on load.
+
 ## Repository layout
 
 ```
