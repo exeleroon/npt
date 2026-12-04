@@ -24,7 +24,10 @@ done by a human.
 - **Reference project:** the layering, file naming and conventions (`Global_var.ts`,
   static-class services, `I`-prefixed interfaces, `.env-example` with a legend, dated SQL
   migrations) were taken from an existing production project of mine and Claude was told to
-  follow the same approach.
+  follow the same approach. The point of that structure is that a person can open the project
+  without AI, find the right place in a minute and make a fix: every layer has one job, so it
+  is always clear where to look. Generated code that only its generator can navigate is not
+  worth much.
 
 ## Workflow
 
